@@ -1,182 +1,635 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KT Holdings MM | Yangon, Myanmar</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<meta name="description" content="KT Holdings MM is the Yangon-based parent company of KT’s businesses in consumer goods, telecommunications, financial technology, and digital commerce in Myanmar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KT Holdings MM</title>
+<meta name="description" content="KT Holdings MM is a diversified business group headquartered in Yangon, Myanmar, operating across consumer goods, telecommunications, financial technology and digital commerce.">
+<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--bg2:#0b0a08;--bg3:#14120d;--text:#f3f1ec;--muted:#c9c5ba;
+  --gold:#c9a34e;--gold-hi:#dcbb68;--rule:rgba(201,163,78,.3);--rule-soft:rgba(201,163,78,.14);
+  --head:"Red Hat Display","Segoe UI",system-ui,sans-serif;--body:"Red Hat Text","Segoe UI",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,5rem);--max:1360px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .95rem/1.8 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.05;letter-spacing:-.025em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:500 .78rem/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem}
+.eyebrow::before{content:"";width:2.5rem;height:1px;background:var(--gold)}
+.muted{color:var(--muted)}
+section{position:relative}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s,backdrop-filter .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent;padding:1.4rem 0}
+header.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px);border-color:var(--rule-soft);padding:.7rem 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;font:700 1.1rem var(--head)}
+.brand img{height:2.6rem;width:auto}
+nav ul{display:flex;gap:2.6rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font:500 .78rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--text);position:relative;padding:.4rem 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
+nav a.on{color:var(--gold-hi)}
+.burger{display:none;background:none;border:0;color:var(--text);width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:1px;background:currentColor;margin:7px 10px;transition:.4s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.9rem;padding:.9rem 1.6rem;font:700 .8rem var(--head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);position:relative;overflow:hidden;transition:color .5s var(--ease);isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--gold);color:#000}
+.btn.fill::before{background:var(--text)}
+.btn:not(.fill):hover{color:#000}
+.btn i{font-style:normal;transition:transform .4s var(--ease)}
+.btn:hover i{transform:translateX(5px)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:9rem 0 4.5rem;overflow:hidden;background:radial-gradient(90% 70% at 78% 30%,rgba(201,163,78,.16),transparent 60%),linear-gradient(180deg,#000,#0a0905)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(0deg,#000 0,rgba(0,0,0,0) 30%),linear-gradient(90deg,#000 0,rgba(0,0,0,.88) 28%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.1) 100%),url("assets/hero.jpg") 72% center/cover;transform:scale(1.06);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:none}}
+.hero .grid-lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--rule-soft) calc(100%/6 - 1px) calc(100%/6));opacity:.5;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero-art[hidden]{display:none}
+.hero-art{position:absolute;right:max(var(--pad),4vw);top:50%;width:min(40vw,560px);aspect-ratio:1;transform:translateY(-55%)}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.hero h1{font-weight:900;font-size:clamp(2.3rem,4.4vw,4.4rem);max-width:12ch;line-height:.96;margin:1.8rem 0 2rem}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{max-width:33rem;font-size:1rem;color:#e3dfd4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.6rem}
+.hero-foot{display:flex;justify-content:space-between;gap:2rem;margin-top:5rem;padding-top:1.6rem;border-top:1px solid var(--rule-soft);font:500 .75rem var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.hero-foot b{color:var(--gold);font-weight:500;margin-right:.7rem}
+
+/* about */
+.about{padding:9rem 0;background:var(--bg)}
+.about .cols{display:grid;grid-template-columns:5fr 6fr;gap:6vw;align-items:start}
+.about h2{font-size:clamp(1.9rem,3.6vw,3.3rem);font-weight:900;margin-top:1.6rem}
+.about h2 span{color:var(--gold)}
+.about .body p+p{margin-top:1.4rem}
+.about .body p:first-child{font:500 1.2rem/1.5 var(--head);letter-spacing:-.01em;color:var(--text)}
+.about .body p{color:#e3dfd4}
+.band{margin:6rem 0 0;height:min(56vw,560px);overflow:hidden;border:1px solid var(--rule)}
+.band img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:60% 50%}
+.pillars{margin-top:5rem;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.pillars div{padding:1.8rem 1.6rem 0 0;border-right:1px solid var(--rule-soft)}
+.pillars div:last-child{border:0}
+.pillars div+div{padding-left:1.6rem}
+.pillars small{font:500 .72rem var(--head);letter-spacing:.24em;color:var(--gold)}
+.pillars h3{font-size:1.1rem;margin:.7rem 0 .4rem;font-weight:700}
+.pillars p{font-size:.85rem;color:var(--muted);line-height:1.55}
+
+/* portfolio */
+.portfolio{padding:8rem 0;background:var(--bg2);border-top:1px solid var(--rule-soft)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:3rem;margin-bottom:5rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,3rem);font-weight:900;margin-top:1.4rem;max-width:14ch}
+.sec-head p{max-width:26rem;color:var(--muted)}
+.pf{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 2rem}
+.pf a{text-decoration:none;display:block;position:relative}
+.pf .vis{position:relative;overflow:hidden;background:var(--bg3);border:1px solid var(--rule-soft)}
+.pf .vis svg{width:100%;height:100%;display:block;transition:transform 1.2s var(--ease)}
+.pf a:hover .vis svg{transform:scale(1.05)}
+.pf .num{font:900 clamp(2.4rem,4vw,3.8rem)/1 var(--head);color:transparent;-webkit-text-stroke:1px var(--rule);letter-spacing:-.04em}
+.pf .t{font:500 .72rem var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:1.2rem}
+.pf h3{font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:700;margin:.5rem 0 .7rem}
+.pf p{color:var(--muted);max-width:28rem;font-size:.9rem}
+.more{display:inline-flex;gap:.8rem;align-items:center;margin-top:1.3rem;font:700 .74rem var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+.more::after{content:"";width:2rem;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.pf a:hover .more::after{width:4rem}
+.p1{grid-column:1/6}.p1 .vis{aspect-ratio:4/3}
+.p2{grid-column:7/13;margin-top:4rem}.p2 .vis{aspect-ratio:4/3}
+.p3{grid-column:2/6;margin-top:1rem}.p3 .vis{aspect-ratio:1/1}
+.p4{grid-column:7/13;margin-top:3rem}.p4 .vis{aspect-ratio:3/2}
+
+/* detail */
+.biz{padding:8rem 0;border-top:1px solid var(--rule-soft)}
+.biz .split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.biz.rev .split>:first-child{order:2}
+.biz .art{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--rule-soft)}
+.biz .art svg{width:100%;height:100%;display:block}
+.biz .tag{font:900 clamp(3rem,6vw,5.5rem)/.8 var(--head);color:transparent;-webkit-text-stroke:1px var(--rule);display:block;margin-bottom:1.5rem}
+.biz h2{font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:900;margin:1.3rem 0 1.4rem}
+.biz .lead{font-size:1rem;color:#d8d4c9;margin-bottom:1.8rem}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--rule-soft);font-size:.88rem}
+.facts b{font:700 .74rem var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.facts span{color:#e3dfd4}
+.b1{background:var(--bg)}
+.b2{background:linear-gradient(180deg,var(--bg2),#050505)}
+.b3{background:var(--bg)}
+.b4{background:linear-gradient(135deg,#0d0b06,#000 60%);}
+.b4 .status{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border:1px solid var(--gold);font:500 .72rem var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:1rem}
+.b4 .status i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.4s infinite}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:2rem 0 0}
+.apps div{background:#070604;padding:1.5rem}
+.apps h4{font-size:1.15rem;margin:.6rem 0 .5rem}
+.apps p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.apps small{font:500 .68rem var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mmqr{margin-top:2rem;padding:1.4rem 0 0;border-top:1px solid var(--rule)}
+.flow{display:flex;gap:.8rem;margin-top:.8rem}
+.flow div{flex:1;border:1px solid var(--rule-soft);padding:.9rem;font-size:.85rem;color:#e3dfd4;line-height:1.45}
+.flow b{display:block;color:var(--gold);font:700 .7rem var(--head);letter-spacing:.2em;margin-bottom:.3rem}
+
+/* partners */
+.partners{padding:8rem 0;background:var(--bg2);border-top:1px solid var(--rule-soft)}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule)}
+.logos figure{margin:0;padding:3rem 1.5rem 2rem;text-align:center;border-right:1px solid var(--rule-soft);transition:background .5s}
+.logos figure:last-child{border:0}
+.logos figure:hover{background:rgba(201,163,78,.05)}
+.logos img{width:112px;height:112px;object-fit:contain;margin:0 auto 1.4rem;border-radius:22px}
+.logos figcaption{font:700 .78rem var(--head);letter-spacing:.18em;text-transform:uppercase}
+.logos small{display:block;color:var(--muted);font:400 .85rem var(--body);letter-spacing:0;text-transform:none;margin-top:.4rem}
+.ops{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule-soft)}
+.ops>span{font:500 .75rem var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-right:1rem}
+.ops em{font:700 1.15rem var(--head);font-style:normal;position:relative}
+.ops em+em::before{content:"";position:absolute;left:-1rem;top:50%;width:1px;height:1em;background:var(--rule);transform:translateY(-50%)}
+.note{margin-top:2rem;font-size:.82rem;color:var(--muted)}
+
+/* contact */
+.contact{padding:9rem 0;background:radial-gradient(70% 90% at 15% 0,rgba(201,163,78,.12),transparent 60%),#000;border-top:1px solid var(--rule-soft)}
+.contact h2{font-size:clamp(2.1rem,4.6vw,4.4rem);font-weight:900;max-width:12ch;margin:1.6rem 0 1.6rem}
+.contact h2 span{color:var(--gold)}
+.paths{margin-top:5rem;border-top:1px solid var(--rule)}
+.paths a{display:grid;grid-template-columns:4rem 1fr 1.2fr auto;align-items:center;gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--rule-soft);text-decoration:none;transition:padding .5s var(--ease),background .5s}
+.paths a:hover{padding-left:1.4rem;padding-right:1.4rem;background:rgba(201,163,78,.06)}
+.paths small{font:500 .75rem var(--head);letter-spacing:.2em;color:var(--gold)}
+.paths b{font:700 clamp(1rem,1.5vw,1.25rem) var(--head);letter-spacing:-.01em}
+.paths span{color:var(--muted);font-size:.85rem}
+.paths i{font-style:normal;color:var(--gold);font-size:1.4rem;transition:transform .4s var(--ease)}
+.paths a:hover i{transform:translateX(6px)}
+
+/* footer */
+footer{background:#000;border-top:1px solid var(--rule);padding:5rem 0 2rem}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:3rem}
+footer img{height:3.4rem;margin-bottom:1.2rem}
+footer h4{font:500 .75rem var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;font-size:.95rem}
+footer a{text-decoration:none;color:#e3dfd4;transition:color .3s}
+footer a:hover{color:var(--gold-hi)}
+footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
+.legal{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--rule-soft);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+
+/* immersive */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:70}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(201,163,78,.09),transparent 60%);mix-blend-mode:screen}
+.dots{position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);z-index:45;display:grid;gap:.9rem}
+.dots a{width:9px;height:9px;border:1px solid var(--gold);border-radius:50%;display:block;transition:.4s var(--ease);position:relative}
+.dots a.on{background:var(--gold);transform:scale(1.3)}
+.dots a span{position:absolute;right:1.6rem;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 .62rem var(--head);letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:.4s;color:var(--gold-hi);pointer-events:none}
+.dots a:hover span{opacity:1}
+.hero-bg{will-change:transform}
+.hero .wrap{will-change:transform,opacity}
+.band{position:relative;width:100vw;margin:6rem 0 0 calc(50% - 50vw);height:min(80vh,720px);border-left:0;border-right:0}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.1) 70%),linear-gradient(0deg,#000,transparent 40%)}
+.band figcaption{position:absolute;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:3.5rem;z-index:2;max-width:30rem}
+.band figcaption b{display:block;font:900 clamp(1.5rem,2.8vw,2.4rem)/1.1 var(--head);margin-top:1rem;letter-spacing:-.02em}
+.biz .split{align-items:start}
+.biz .art{position:sticky;top:6rem}
+.pf .vis{transition:transform .3s ease-out,border-color .5s;transform-style:preserve-3d;will-change:transform}
+.pf a:hover .vis{border-color:var(--gold)}
+@media (max-width:980px){.dots,.glow{display:none}.biz .art{position:relative;top:0}.band{height:60vh}}
+@media (hover:none){.glow{display:none}}
+
+/* simplify */
+.glow,.dots,.hero .grid-lines,.hero-foot,.pillars,.biz .tag,.pf .num,.progress{display:none!important}
+.pf .vis{transform:none!important}
+.biz .split,.about .cols{gap:5vw}
+.about{padding:7rem 0}.portfolio,.biz,.partners{padding:6rem 0}.contact{padding:7rem 0}
+.sec-head{margin-bottom:3.5rem}
+.band{margin-top:4rem}
+.facts li{grid-template-columns:8rem 1fr;font-size:.95rem;line-height:1.6}
+.facts b{font-size:.78rem;letter-spacing:.08em}
+.pf p,.biz .lead,.apps p,.flow div{font-size:.95rem}
+.pf .t,.apps small,.paths small{letter-spacing:.1em;font-size:.78rem}
+.paths span{font-size:.92rem}
+.logos figcaption{letter-spacing:.08em}
+.ops>span{letter-spacing:.1em}
+
+/* v5 */
+.about{position:relative;overflow:hidden;background:#000;padding:8rem 0}
+.about-bg{position:absolute;inset:-8% 0;background:url("assets/street.png") center 40%/cover;filter:grayscale(.85) contrast(1.05) brightness(.7);will-change:transform}
+.about::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.72) 45%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,#000 0,transparent 18%,transparent 80%,#000 100%)}
+.about::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(201,163,78,.16),transparent 55%);mix-blend-mode:soft-light;pointer-events:none}
+.about .wrap{position:relative;z-index:2}
+.about .body{padding:2.5rem 0 2.5rem 3rem;border-left:1px solid var(--rule)}
+.loc{margin-top:2.5rem;display:grid;gap:.2rem;padding-left:1.1rem;border-left:2px solid var(--gold)}
+.loc b{font:700 1rem var(--head)}.loc span{font-size:.85rem;color:var(--muted)}
+.biz .art img,.pf .vis>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.pf a:hover .vis>img{transform:scale(1.05)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);}
+.tiles div{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:2rem}
+.tiles img{width:auto;max-width:68%;max-height:48%;object-fit:contain}.tiles img[alt=U9]{border-radius:14px}
+.tiles span{font:700 .72rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:#6b6556}
+.oplogos{display:flex;flex-wrap:wrap;gap:1rem}
+.oplogos img{height:64px;width:auto;background:#fff;padding:.5rem .9rem;object-fit:contain;min-width:96px}
+.ops{gap:1.5rem 2rem}
+@media (max-width:980px){.about .body{padding:0 0 0 1.5rem}.about-bg{inset:0}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr 1fr}.oplogos img{height:52px}}
+/* v6 image polish */
+.pf .vis::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35)),linear-gradient(135deg,rgba(201,163,78,.08),transparent 50%);box-shadow:inset 0 0 0 1px rgba(201,163,78,.15)}
+.pf .vis{background:#0b0a08}
+.pf .p3 .vis>img{object-fit:cover}
+/* motion */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.img-rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease)}
+.img-rv.in{clip-path:inset(0)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1.2s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:none}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-60}}
+.spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.spin.r{animation-duration:140s;animation-direction:reverse}
+.dash{animation:dash 6s linear infinite}
+[data-par]{will-change:transform}
+
+@media (max-width:980px){
+  .burger{display:block;position:relative;z-index:60}
+  nav{position:fixed;inset:0;background:rgba(0,0,0,.97);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+  nav.open{opacity:1;pointer-events:auto}
+  nav ul{flex-direction:column;gap:1.8rem;text-align:center}
+  nav a{font-size:1.2rem}
+  .burger.open span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+  .burger.open span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+  .hero-art{opacity:.35;width:90vw;right:-20vw;top:30%}
+  .about .cols,.biz .split{grid-template-columns:1fr;gap:3rem}
+  .biz.rev .split>:first-child{order:0}
+  .pillars{grid-template-columns:1fr 1fr}
+  .pillars div:nth-child(2){border-right:0}
+  .pillars div:nth-child(3){padding-left:0;border-top:1px solid var(--rule-soft);margin-top:1.5rem}
+  .pillars div:nth-child(4){border-top:1px solid var(--rule-soft);margin-top:1.5rem}
+  .pf{display:flex;flex-direction:column;gap:4rem}
+  .pf a{margin:0!important}
+  .logos{grid-template-columns:1fr 1fr}
+  .logos figure:nth-child(2){border-right:0}
+  .logos figure:nth-child(-n+2){border-bottom:1px solid var(--rule-soft)}
+  .paths a{grid-template-columns:2.5rem 1fr auto}
+  .paths a span{display:none}
+  .fg{grid-template-columns:1fr 1fr}
+  .fg>:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .facts li{grid-template-columns:1fr;gap:.3rem}
+  .apps{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .hero-foot{display:none}
+  .fg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .rv,.img-rv{opacity:1;transform:none;clip-path:none}
+  .glow,.progress{display:none}
+  .hero h1 .ln span{transform:none}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#top" aria-label="KT Holdings MM home"><img src="assets/kt-logo.png" alt="" height="30">KT Holdings MM</a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#businesses">Businesses</a><a href="#cones">Ice cream cones</a><a href="#telecom">Telecom</a><a href="#fintech">Fintech</a><a href="#digital">Digital</a><a class="btn-s" href="#contact">Contact</a></nav>
-</div></header>
-<main id="top">
-<div class="hero">
-  <div class="hero-bg" role="img" aria-label="KT Holdings reception lobby in black marble and gold, with a city skyline at sunset"></div>
+
+<div class="progress" id="prog" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="dots" id="dots" role="navigation" aria-label="Sections"><a href="#home"><span>Home</span></a><a href="#about"><span>About</span></a><a href="#businesses"><span>Businesses</span></a><a href="#cones"><span>Cones</span></a><a href="#telecom"><span>Royal M3</span></a><a href="#fintech"><span>Shining KT</span></a><a href="#digital"><span>Digital</span></a><a href="#partners"><span>Partners</span></a><a href="#contact"><span>Contact</span></a></div>
+<header id="top">
   <div class="wrap">
-    <h1>Consumer Goods, Telecom, FinTech, and Digital Commerce under one group</h1>
-    <p>Headquartered in Yangon, KT Holdings MM is the parent company of KT’s businesses in Myanmar.</p>
-    <div class="btns"><a class="btn solid" href="#businesses">Our businesses</a><a class="btn line" href="#contact">Contact the group</a></div>
+    <a class="brand" href="#home" aria-label="KT Holdings MM home"><img src="assets/kt-logo.png" alt="KT Holdings MM"></a>
+    <nav id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#businesses">Our Businesses</a></li>
+        <li><a href="#partners">Partnerships</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
-</div>
+</header>
 
-<section class="facts"><div class="wrap"><dl>
-  <div><dt>Headquarters</dt><dd>Yangon, Myanmar</dd></div>
-  <div><dt>Business sectors</dt><dd>FMCG, Telecom, FinTech, and Digital</dd></div>
-  <div><dt>Market position</dt><dd>Myanmar’s No. 1 Ice Cream Cone Distributor and Exclusive Importer</dd></div>
-  <div><dt>Major e-wallet partners</dt><dd>KBZPay, Wave Pay, and AYA Pay</dd></div>
-</dl></div></section>
-
-<section class="about" id="about"><div class="wrap split">
-  <h2>About the group</h2>
-  <div>
-    <p>KT began as a single business in Myanmar and has since grown into a group of companies and brands. Today, KT Holdings MM oversees these businesses from its headquarters in Yangon.</p>
-    <p>The group operates in four sectors: fast-moving consumer goods (FMCG), telecommunications, financial technology (fintech), and digital commerce. Each business operates under its own name, with shared leadership and standards provided by the holding company.</p>
-  </div>
-</div></section>
-
-<section id="businesses"><div class="wrap">
-  <h2>Our businesses</h2>
-  <table>
-    <thead><tr><th scope="col">Sector</th><th scope="col">Business</th><th scope="col">Activities</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Sector">Fast-Moving Consumer Goods</td><td data-l="Business"><a href="#cones">KT Ice-cream Cones and Accessories</a></td><td data-l="Activities">Myanmar’s No. 1 ice cream cone distributor and the exclusive importer of cones from Thailand.</td><td data-l="Status"><span class="status">Operating</span></td></tr>
-      <tr><td data-l="Sector">Telecom</td><td data-l="Business"><a href="#telecom">Royal M3 <span class="nw">Co.,Ltd</span></a></td><td data-l="Activities">Major mobile top-up distributor for the Yangon Region, partnered with all four mobile operators. Partner store e-reload, KBZPay e-reload, B2B plans, and door-to-door marketing.</td><td data-l="Status"><span class="status">Operating</span></td></tr>
-      <tr><td data-l="Sector">FinTech</td><td data-l="Business"><a href="#fintech">Shining KT <span class="nw">Co.,Ltd</span></a></td><td data-l="Activities">E-wallet super distribution, KBZPay branch operations, QR merchant recruitment, and management of cash-in and cash-out partner stores.</td><td data-l="Status"><span class="status">Operating</span></td></tr>
-      <tr><td data-l="Sector">Digital Commerce</td><td data-l="Business"><a href="#digital">KBZpay Mini Apps</a></td><td data-l="Activities">Development of two KBZPay mini apps: one for in-game purchases and one for premium subscriptions.</td><td data-l="Status"><span class="status">Player Pocket launching Mid-December 2026</span></td></tr>
-    </tbody>
-  </table>
-</div></section>
-
-<section id="cones"><div class="wrap">
-  <div class="split">
-    <div>
-      <h2>KT Ice-cream Cones and Accessories</h2>
-      <p class="lead">As Myanmar’s No. 1 ice cream cone distributor, we supply cones and accessories to ice cream and dessert businesses.</p>
-    </div>
-    <dl class="rows">
-      <div><dt>Exclusive importer</dt><dd>We import our cones from Thailand’s No. 1 ice cream cone company. Through our exclusive agreement with KCL for Myanmar, KT is the country’s only importer of foreign ice cream cones.</dd></div>
-      <div><dt>Locations</dt><dd>We serve customers through our main storefront in downtown Yangon, supported by two warehouses in the city.</dd></div>
-    </dl>
-  </div>
-  <div class="split product">
-    <svg viewBox="0 0 300 220" aria-hidden="true">
-      <defs>
-        <clipPath id="cone-body"><path d="M-40 0A40 11 0 0 0 40 0L3 171Q0 178-3 171Z"/></clipPath>
-        <g id="cone">
-          <path d="M-40 0A40 11 0 0 0 40 0L3 171Q0 178-3 171Z" fill="#c9a34e"/>
-          <g clip-path="url(#cone-body)" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2">
-            <path d="M-28 0 0 176M-14 0 0 176M0 0V176M14 0 0 176M28 0 0 176"/>
-            <path d="M-40 20Q0 42 40 20M-40 27Q0 49 40 27M-40 92Q0 108 40 92"/>
-          </g>
-          <ellipse rx="40" ry="11" fill="#000" stroke="#c9a34e" stroke-width="5"/>
-        </g>
-      </defs>
-      <use href="#cone" transform="translate(70 42) rotate(-12) scale(.86)"/>
-      <use href="#cone" transform="translate(230 42) rotate(12) scale(.86)"/>
-      <use href="#cone" transform="translate(150 28)"/>
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-art" aria-hidden="true" hidden>
+    <svg viewBox="0 0 600 600" fill="none" stroke="#c9a34e">
+      <g class="spin" style="transform-origin:300px 300px"><circle cx="300" cy="300" r="280" stroke-opacity=".35"/><circle cx="300" cy="20" r="5" fill="#c9a34e"/><circle cx="580" cy="300" r="3" fill="#c9a34e"/></g>
+      <g class="spin r" style="transform-origin:300px 300px"><circle cx="300" cy="300" r="210" stroke-opacity=".3" stroke-dasharray="2 8"/><circle cx="90" cy="300" r="5" fill="#c9a34e"/></g>
+      <circle cx="300" cy="300" r="140" stroke-opacity=".5"/>
+      <!-- four sector nodes -->
+      <g stroke-opacity=".7"><path d="M300 160V80M300 440v80M160 300H80M440 300h80" class="dash" stroke-dasharray="4 6"/></g>
+      <g fill="#000" stroke-width="1.2">
+        <circle cx="300" cy="70" r="26"/><circle cx="300" cy="530" r="26"/><circle cx="70" cy="300" r="26"/><circle cx="530" cy="300" r="26"/>
+      </g>
+      <g fill="#c9a34e" stroke="none" font-family="Red Hat Display,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="300" y="75">01</text><text x="530" y="305">02</text><text x="300" y="535">03</text><text x="70" y="305">04</text>
+      </g>
+      <circle cx="300" cy="300" r="92" fill="#0a0905" stroke-opacity=".9"/>
+      <text x="300" y="296" fill="#dcbb68" stroke="none" font-family="Red Hat Display,sans-serif" font-size="46" font-weight="900" text-anchor="middle">KT</text>
+      <text x="300" y="324" fill="#aaa69b" stroke="none" font-family="Red Hat Display,sans-serif" font-size="11" letter-spacing="5" text-anchor="middle">HOLDINGS MM</text>
     </svg>
-    <div>
-      <h3>Our best seller: the Small Wafer Cone</h3>
-      <p>A wafer cone is a light, crisp ice cream cone baked from a thin batter. It has a milder, less sweet taste than a waffle or sugar cone, allowing the flavour of the ice cream to stand out.</p>
-      <p>Its compact size is well suited to small servings of ice cream and other frozen desserts.</p>
-      <a class="order" href="mailto:info@ktholdingsmm.com?subject=Small%20Wafer%20Cone%20enquiry">Enquire about Small Wafer Cones</a>
+  </div>
+  <div class="wrap" style="position:relative;width:100%">
+    <div class="eyebrow">Yangon, Myanmar</div>
+    <h1><span class="ln"><span style="--d:.15s">Building</span></span><span class="ln"><span style="--d:.3s"><em>Businesses.</em></span></span><span class="ln"><span style="--d:.45s">Connecting</span></span><span class="ln"><span style="--d:.6s">Opportunities.</span></span></h1>
+    <p class="lead rv" style="--d:.9s">KT Holdings MM is a diversified business group headquartered in Yangon, Myanmar, operating across consumer goods, telecommunications, financial technology, and digital commerce.</p>
+    <div class="cta rv" style="--d:1.05s">
+      <a class="btn fill" href="#businesses">Explore Our Businesses <i>→</i></a>
+      <a class="btn" href="#about">About KT Holdings</a>
+    </div>
+    <div class="hero-foot rv" style="--d:1.2s">
+      <span><b>01</b>Consumer Goods</span><span><b>02</b>Telecommunications</span><span><b>03</b>Financial Technology</span><span><b>04</b>Digital Commerce</span>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="telecom"><div class="wrap split">
-  <div>
-    <h2>Royal M3 <span class="nw">Co.,Ltd</span></h2>
-    <p class="lead">The group’s telecom business and a major mobile top-up distributor for the Yangon Region, partnered with every mobile operator in Myanmar.</p>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-bg" aria-hidden="true" data-par="0.06"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="eyebrow">About KT Holdings</div>
+        <h2>A Diversified Group. <span>A Shared Vision.</span></h2>
+        <div class="loc"><b>Yangon, Myanmar</b><span>Group headquarters</span></div>
+      </div>
+      <div class="body rv" style="--d:.15s">
+        <p>KT Holdings MM is the parent company of KT’s businesses in Myanmar, headquartered in Yangon.</p>
+        <p>What began as a single business has grown into a group of companies across four industries, led with shared standards from the holding company.</p>
+      </div>
+    </div>
+    
+    <div class="pillars">
+      <div class="rv"><small>01</small><h3>Consumer Goods</h3><p>Distribution of ice-cream cones and accessories across Myanmar.</p></div>
+      <div class="rv" style="--d:.1s"><small>02</small><h3>Telecommunications</h3><p>Mobile top-up distribution and B2B services for the Yangon Region.</p></div>
+      <div class="rv" style="--d:.2s"><small>03</small><h3>Financial Technology</h3><p>E-wallet distribution, merchant recruitment and QR payments.</p></div>
+      <div class="rv" style="--d:.3s"><small>04</small><h3>Digital Commerce</h3><p>KBZPay mini apps expanding the group into digital goods.</p></div>
+    </div>
   </div>
-  <dl class="rows">
-    <div><dt>Operator partners</dt><dd>We work with all four mobile operators in the country: U9 (formerly Ooredoo), ATOM (formerly Telenor), MPT, and Mytel.</dd></div>
-    <div><dt>Partner store e-reload</dt><dd>Most people in Myanmar use prepaid SIMs and top up by any amount they choose. We run the operation of our partner stores, loading e-bill balance into each store’s account so the store can top up its customers’ phones.</dd></div>
-    <div><dt>E-reload in KBZPay</dt><dd>We are in charge of mobile e-reload inside the KBZPay app.</dd></div>
-    <div><dt>Business and field sales</dt><dd>We also offer B2B plans for companies and carry out door-to-door (D2D) marketing.</dd></div>
-  </dl>
-</div></section>
+</section>
 
-<section id="fintech"><div class="wrap split">
-  <div>
-    <h2>Shining KT <span class="nw">Co.,Ltd</span></h2>
-    <p class="lead">The group’s fintech business</p>
+<!-- PORTFOLIO -->
+<section class="portfolio" id="businesses">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="eyebrow">Our Businesses</div><h2>One group. Four sectors.</h2></div>
+      <p class="rv" style="--d:.15s">Four businesses, one group.</p>
+    </div>
+    <div class="pf">
+      <a href="#cones" class="p1 rv">
+        <div class="vis img-rv"><img src="assets/icecream.jpg" alt="Wafer ice cream cones on a production rack" loading="lazy" style="object-position:0% 50%">
+        </div>
+        <div class="num" style="margin-top:1.5rem">01</div><div class="t">Consumer Goods</div>
+        <h3>KT Ice-cream Cones and Accessories</h3>
+        <p>Myanmar’s No. 1 ice cream cone distributor and exclusive importer.</p>
+        <span class="more">Explore Business</span>
+      </a>
+      <a href="#telecom" class="p2 rv" style="--d:.15s">
+        <div class="vis img-rv"><img src="assets/telecom.jpg" alt="Telecom tower beside a golden pagoda in Yangon" loading="lazy" style="object-position:62% 50%">
+        </div>
+        <div class="num" style="margin-top:1.5rem">02</div><div class="t">Telecommunications</div>
+        <h3>Royal M3 Co.,Ltd</h3>
+        <p>Mobile top-up distribution across the Yangon Region.</p>
+        <span class="more">Explore Business</span>
+      </a>
+      <a href="#fintech" class="p3 rv">
+        <div class="vis img-rv"><img src="assets/mmqr.jpg" alt="MMQR payment terminal and QR stand" loading="lazy">
+        </div>
+        <div class="num" style="margin-top:1.5rem">03</div><div class="t">Financial Technology</div>
+        <h3>Shining KT Co.,Ltd</h3>
+        <p>E-wallet distribution, KBZPay branches and QR payment merchants.</p>
+        <span class="more">Explore Business</span>
+      </a>
+      <a href="#digital" class="p4 rv" style="--d:.15s">
+        <div class="vis img-rv"><img src="assets/kbzmini.webp" alt="KBZPay Mini Apps screen" loading="lazy" style="object-position:50% 30%">
+        </div>
+        <div class="num" style="margin-top:1.5rem">04</div><div class="t">Digital Commerce</div>
+        <h3>KBZPay Mini Apps / Player Pocket</h3>
+        <p>KBZPay mini apps for in-game items and subscriptions.</p>
+        <span class="more">Explore Business</span>
+      </a>
+    </div>
   </div>
-  <div class="body">
-    <p>Shining KT <span class="nw">Co.,Ltd</span> is a super distributor and major partner of e-wallet providers in Myanmar. It operates dedicated KBZPay branches, which are distinct from KBZ Bank branches.</p>
-    <p>The company also recruits merchants to accept QR payments, manages a network of cash-in and cash-out partner stores, and helps develop the infrastructure for MMQR.</p>
-  </div>
-</div></section>
+</section>
 
-<section id="digital"><div class="wrap split">
-  <div>
-    <h2>Digital Commerce</h2>
-    <p class="lead">International card payments, including Visa and Mastercard, can be unreliable for online purchases in Myanmar.</p>
-    <p class="lead">To address this, we are developing two KBZPay mini apps that will let customers pay directly from their wallets. Both apps will initially support KBZPay only.</p>
-  </div>
-  <ul class="apps">
-    <li><svg viewBox="0 0 96 96" role="img" aria-label="Player Pocket logo"><rect width="96" height="96" rx="22" fill="#c9a34e"/><path d="M22 36H74V52a26 26 0 0 1-52 0Z" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M48 18 63 36 48 54 33 36Z" fill="#000" stroke="#c9a34e" stroke-width="4" stroke-linejoin="round"/></svg><div><h3>Player Pocket</h3><span class="when">Launching Mid-December 2026</span><p>Player Pocket will make it easy to buy in-game items, such as Mobile Legends Diamonds and PUBG UC. Through integrations with multiple providers, it will support hundreds of games.</p></div></li>
-    <li><svg class="planned" viewBox="0 0 96 96" aria-hidden="true"><rect x="1" y="1" width="94" height="94" rx="22"/><path d="M28 38a22 22 0 0 1 40 0M68 24v14H54M68 58a22 22 0 0 1-40 0M28 72V58h14"/></svg><div><h3>Subscription app</h3><span class="when">In planning</span><p>This app will offer premium subscriptions to services such as Spotify, Netflix, Canva, and ChatGPT. Its name and release date will be announced later.</p></div></li>
-  </ul>
-</div></section>
+<!-- 01 CONES -->
+<section class="biz b1" id="cones">
+  <div class="wrap"><div class="split">
+    <div class="art img-rv" data-par="0.04">
+      <img src="assets/icecream.jpg" alt="Small Wafer Cones" loading="lazy" style="object-position:5% 50%">
+    </div>
+    <div>
+      <span class="tag">01</span>
+      <div class="eyebrow">Consumer Goods</div>
+      <h2>KT Ice-cream Cones and Accessories</h2>
+      <p class="lead">Myanmar’s No. 1 ice cream cone distributor and exclusive importer.</p>
+      <ul class="facts">
+        <li><b>Import</b><span>Exclusive importer from Thailand, through an agreement with KCL for Myanmar.</span></li>
+        <li><b>Featured product</b><span>Small Wafer Cone — light, crisp and mildly sweet, in a compact size.</span></li>
+        <li><b>Operations</b><span>One main storefront in downtown Yangon, supported by two warehouses in the city.</span></li>
+      </ul>
+      <a class="btn" style="margin-top:2rem" href="mailto:info@ktholdingsmm.com?subject=Ice-cream%20cones%20enquiry">Enquire about supply <i>→</i></a>
+    </div>
+  </div></div>
+</section>
 
-<section id="partners"><div class="wrap">
-  <div class="split">
-    <div><h2>Major e-wallet partners</h2><p class="lead">In addition to these major partners, Shining KT <span class="nw">Co.,Ltd</span> works with other e-wallet providers across Myanmar.</p></div>
+<!-- 02 TELECOM -->
+<section class="biz rev b2" id="telecom">
+  <div class="wrap"><div class="split">
+    <div class="art img-rv" data-par="0.04">
+      <div class="tiles"><div><img src="assets/u9.jpg" alt="U9"><span>U9</span></div><div><img src="assets/atom.png" alt="ATOM"><span>ATOM</span></div><div><img src="assets/mpt.png" alt="MPT"><span>MPT</span></div><div><img src="assets/mytel.png" alt="Mytel"><span>Mytel</span></div></div>
+    </div>
+    <div>
+      <span class="tag">02</span>
+      <div class="eyebrow">Telecommunications</div>
+      <h2>Royal M3 Co.,Ltd</h2>
+      <p class="lead">The group’s telecom business and a major mobile top-up distributor.</p>
+      <ul class="facts">
+        <li><b>Operators</b><span>All four operators: U9, ATOM, MPT and Mytel.</span></li>
+        <li><b>Partner stores</b><span>E-reload for partner stores.</span></li>
+        <li><b>KBZPay</b><span>E-reload available inside the KBZPay app.</span></li>
+        <li><b>B2B</b><span>Business plans and door-to-door marketing.</span></li>
+      </ul>
+      <a class="btn" style="margin-top:2rem" href="mailto:info@ktholdingsmm.com?subject=Royal%20M3%20enquiry">Enquire about Royal M3 <i>→</i></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 03 FINTECH -->
+<section class="biz b3" id="fintech">
+  <div class="wrap"><div class="split">
+    <div class="art img-rv" data-par="0.04">
+      <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice"><rect width="500" height="500" fill="#0c0a06"/>
+        <g fill="none" stroke="#c9a34e" stroke-opacity=".15"><path d="M0 100h500M0 200h500M0 300h500M0 400h500M100 0v500M200 0v500M300 0v500M400 0v500"/></g>
+        <g id="qrg2" fill="#c9a34e" transform="translate(150 120) scale(.7)"></g>
+        <g fill="none" stroke="#dcbb68" stroke-width="2"><path d="M120 150v-30h30M380 150v-30h-30M120 340v30h30M380 340v30h-30"/></g>
+        <g fill="#aaa69b" font-family="Red Hat Display,sans-serif" font-size="11" letter-spacing="4" text-anchor="middle"><text x="250" y="425">SCAN · CONNECT · PAY</text></g></svg>
+    </div>
+    <div>
+      <span class="tag">03</span>
+      <div class="eyebrow">Financial Technology</div>
+      <h2>Shining KT Co.,Ltd</h2>
+      <p class="lead">The group’s fintech business and a major e-wallet partner.</p>
+      <ul class="facts">
+        <li><b>KBZPay</b><span>Runs dedicated KBZPay branches.</span></li>
+        <li><b>Merchants</b><span>Recruits QR payment merchants.</span></li>
+        <li><b>Cash-in / out</b><span>Manages cash-in / cash-out stores.</span></li>
+        <li><b>Infrastructure</b><span>Helps develop MMQR infrastructure.</span></li>
+      </ul>
+      <div class="mmqr">
+        <div class="eyebrow" style="font-size:.7rem">MMQR · How it works</div>
+        <p class="muted" style="font-size:.95rem;margin-top:.8rem">MMQR is the national QR standard set by the Central Bank of Myanmar.</p>
+        <div class="flow">
+          <div><b>01</b>Customer scans the shop’s QR.</div>
+          <div><b>02</b>MMQR connects the two wallets.</div>
+          <div><b>03</b>Merchant is paid in their own wallet.</div>
+        </div>
+      </div>
+      <a class="btn" style="margin-top:2rem" href="mailto:info@ktholdingsmm.com?subject=Shining%20KT%20enquiry">Enquire about Shining KT <i>→</i></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 04 DIGITAL -->
+<section class="biz rev b4" id="digital">
+  <div class="wrap"><div class="split">
+    <div class="art img-rv" data-par="0.04">
+      <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice"><rect width="500" height="500" fill="#050504"/>
+        <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcbb68"/><stop offset="1" stop-color="#c9a34e" stop-opacity=".1"/></linearGradient></defs>
+        <g fill="none" stroke="#c9a34e" stroke-opacity=".12"><path d="M0 60h500M0 120h500M0 180h500M0 240h500M0 300h500M0 360h500M0 420h500M60 0v500M120 0v500M180 0v500M240 0v500M300 0v500M360 0v500M420 0v500"/></g>
+        <rect x="160" y="60" width="180" height="380" rx="26" fill="#0b0a07" stroke="url(#g4)" stroke-width="2"/>
+        <rect x="180" y="110" width="140" height="70" rx="6" fill="none" stroke="#c9a34e" stroke-opacity=".6"/>
+        <g fill="none" stroke="#c9a34e" stroke-opacity=".5"><rect x="180" y="200" width="64" height="64" rx="6"/><rect x="256" y="200" width="64" height="64" rx="6"/><rect x="180" y="280" width="64" height="64" rx="6"/><rect x="256" y="280" width="64" height="64" rx="6"/></g>
+        <rect x="256" y="280" width="64" height="64" rx="6" fill="#c9a34e" opacity=".18"/>
+        <rect x="215" y="400" width="70" height="4" rx="2" fill="#c9a34e" opacity=".7"/></svg>
+    </div>
+    <div>
+      <span class="tag">04</span>
+      <div class="eyebrow">Digital Commerce</div>
+      <h2>KBZPay Mini Apps</h2>
+      <p class="lead">Two KBZPay mini apps are in development to make digital goods easier to buy in Myanmar.</p>
+      <div class="apps">
+        <div><small>Player Pocket</small><h4>In-game items</h4><div class="status"><i></i>Launching Mid-December 2026</div><p>Mobile Legends Diamonds, PUBG UC and more.</p></div>
+        <div><small>Subscription app</small><h4>Premium subscriptions</h4><div class="status"><i></i>In planning</div><p>Spotify, Netflix, Canva and ChatGPT. Name and date to be announced.</p></div>
+      </div>
+      <a class="btn" style="margin-top:2rem" href="mailto:info@ktholdingsmm.com?subject=Digital%20commerce%20enquiry">Enquire about Digital Commerce <i>→</i></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="eyebrow">Partnerships</div><h2>Connected across Myanmar’s payment ecosystem.</h2></div>
+      <p class="rv" style="--d:.15s">Working with Myanmar’s major e-wallets and mobile operators.</p>
+    </div>
     <div class="logos">
-      <figure><img src="assets/partners/kbzpay.png" alt="KBZPay logo"><figcaption>KBZPay</figcaption></figure>
-      <figure><img src="assets/partners/wavepay.png" alt="Wave Pay logo"><figcaption>Wave Pay</figcaption></figure>
-      <figure><img src="assets/partners/ayapay.png" alt="AYA Pay logo"><figcaption>AYA Pay</figcaption></figure>
+      <figure class="rv"><img src="assets/partners/kbzpay.png" alt="KBZPay logo" loading="lazy"><figcaption>KBZPay</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="assets/partners/wavepay.png" alt="Wave Pay logo" loading="lazy"><figcaption>Wave Pay</figcaption></figure>
+      <figure class="rv" style="--d:.16s"><img src="assets/partners/ayapay.png" alt="AYA Pay logo" loading="lazy"><figcaption>AYA Pay</figcaption></figure>
+      <figure class="rv" style="--d:.24s"><img src="assets/partners/myanmarpay-mmqr.png" alt="MyanmarPay MMQR logo" loading="lazy"><figcaption>MyanmarPay MMQR<small>National QR standard</small></figcaption></figure>
     </div>
+    <div class="ops rv"><span>Telecom operators</span><div class="oplogos"><img src="assets/u9.jpg" alt="U9"><img src="assets/atom.png" alt="ATOM"><img src="assets/mpt.png" alt="MPT"><img src="assets/mytel.png" alt="Mytel"></div></div>
+    <p class="note">All third-party names and logos are trademarks of their respective owners and are shown to identify business relationships only.</p>
   </div>
-  <div class="mmqr split">
-    <div>
-      <img src="assets/partners/myanmarpay-mmqr.png" alt="MyanmarPay MMQR logo" width="84" height="84">
-      <h3>MyanmarPay MMQR</h3>
-      <p class="lead">MMQR is the national QR payment standard set by the Central Bank of Myanmar. Shining KT <span class="nw">Co.,Ltd</span> plays a part in making it happen by helping to develop its infrastructure.</p>
-    </div>
-    <div>
-      <h4>How it works</h4>
-      <ol class="flow">
-        <li><small>Customer</small><b>Scans the shop’s QR code with their e-wallet, such as KBZPay</b></li>
-        <li class="hub"><small>MMQR</small><b>Connects the customer’s wallet to the shop’s wallet</b></li>
-        <li><small>Merchant</small><b>Receives the payment in their own e-wallet, such as AYA Pay</b></li>
-      </ol>
-      <p class="note">One QR code accepts payments from different e-wallets, so the customer and the shop do not need to use the same one.</p>
-    </div>
-  </div>
-</div></section>
+</section>
 
-<section id="contact"><div class="wrap split">
-  <div>
-    <h2>Contact us</h2>
-    <p class="lead">Please select the relevant business area, or email us directly.</p>
-    <address>KT Holdings MM<br><a href="mailto:info@ktholdingsmm.com">info@ktholdingsmm.com</a></address>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Contact</div><h2>Let’s Build <span>Opportunities</span> Together.</h2>
+    <p class="muted" style="max-width:34rem">Choose the topic that fits your enquiry.</p></div>
+    <div class="paths">
+      <a class="rv" href="mailto:info@ktholdingsmm.com?subject=General%20corporate%20enquiry"><small>01</small><b>General Corporate Enquiries</b><span>Corporate and partnerships</span><i>→</i></a>
+      <a class="rv" href="mailto:info@ktholdingsmm.com?subject=Ice-cream%20cones%20and%20distribution"><small>02</small><b>Consumer Goods &amp; Distribution</b><span>Cone supply and orders</span><i>→</i></a>
+      <a class="rv" href="mailto:info@ktholdingsmm.com?subject=Royal%20M3%20-%20Telecommunications"><small>03</small><b>Telecommunications</b><span>Top-up and partner stores</span><i>→</i></a>
+      <a class="rv" href="mailto:info@ktholdingsmm.com?subject=Shining%20KT%20-%20Financial%20technology"><small>04</small><b>Financial Technology</b><span>E-wallet and QR merchants</span><i>→</i></a>
+      <a class="rv" href="mailto:info@ktholdingsmm.com?subject=Digital%20commerce"><small>05</small><b>Digital Commerce</b><span>Player Pocket and subscriptions</span><i>→</i></a>
+    </div>
   </div>
-  <ul class="enq">
-    <li><a href="mailto:info@ktholdingsmm.com?subject=Group%20enquiry"><div><b>KT Holdings MM</b><span>Business partnerships and general enquiries</span></div><i>Email</i></a></li>
-    <li><a href="mailto:info@ktholdingsmm.com?subject=Distribution%20enquiry"><div><b>KT Ice-cream cones and Accessories</b><span>Supply, distribution, and retail orders</span></div><i>Email</i></a></li>
-    <li><a href="mailto:info@ktholdingsmm.com?subject=Telecom%20enquiry"><div><b>Royal M3 <span class="nw">Co.,Ltd</span></b><span>Mobile top-up, partner stores, and B2B plans</span></div><i>Email</i></a></li>
-    <li><a href="mailto:info@ktholdingsmm.com?subject=E-wallet%20services%20enquiry"><div><b>Shining KT <span class="nw">Co.,Ltd</span></b><span>E-wallet services, QR merchants, and partner stores</span></div><i>Email</i></a></li>
-    <li><a href="mailto:info@ktholdingsmm.com?subject=Digital%20enquiry"><div><b>Digital commerce</b><span>Player Pocket and the planned subscription app</span></div><i>Email</i></a></li>
-  </ul>
-</div></section>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <div class="fgrid">
-    <div><a class="brand" href="#top"><img src="assets/kt-logo.png" alt="" height="30">KT Holdings MM</a><p>The parent company of KT’s businesses in Myanmar.</p></div>
-    <div><h4>Group</h4><a href="#about">About</a><a href="#businesses">Our businesses</a><a href="#cones">Ice cream cones</a><a href="#telecom">Telecom</a><a href="#fintech">Fintech</a><a href="#digital">Digital</a><a href="#partners">Major e-wallet partners</a><a href="#contact">Contact</a></div>
-    <div><h4>Businesses</h4><p>KT Ice-cream cones and Accessories</p><p>Royal M3 <span class="nw">Co.,Ltd</span></p><p>Shining KT <span class="nw">Co.,Ltd</span></p><p>Player Pocket</p></div>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><img src="assets/kt-logo.png" alt="KT Holdings MM"><p>KT Holdings MM is a diversified business group headquartered in Yangon, Myanmar, operating across consumer goods, telecommunications, financial technology and digital commerce.</p></div>
+      <div><h4>Businesses</h4><ul><li><a href="#cones">KT Ice-cream Cones</a></li><li><a href="#telecom">Royal M3 Co.,Ltd</a></li><li><a href="#fintech">Shining KT Co.,Ltd</a></li><li><a href="#digital">Digital Commerce</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#partners">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Yangon, Myanmar</li><li><a href="mailto:info@ktholdingsmm.com">info@ktholdingsmm.com</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 KT Holdings MM. All rights reserved.</span><span>Third-party names and logos are trademarks of their owners.</span></div>
   </div>
-  <div class="legal"><p>© 2026 KT Holdings MM. All rights reserved.</p><p>Third-party names and logos are trademarks of their respective owners.</p></div>
-</div></footer>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // QR-style pattern (decorative)
+  function qr(id,n,cell){var g=document.getElementById(id);if(!g)return;var s=7,h='';
+    function f(x,y){return ((x*7+y*13+x*y*3)%5<2)}
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      var corner=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);
+      if(corner){var cx=x%(n-7<x?n-7:7),on=true;var lx=x<7?x:x-(n-7),ly=y<7?y:y-(n-7);
+        on=(lx==0||lx==6||ly==0||ly==6)||(lx>=2&&lx<=4&&ly>=2&&ly<=4);if(!on)continue}
+      else if(!f(x,y))continue;
+      h+='<rect x="'+x*cell+'" y="'+y*cell+'" width="'+(cell-1)+'" height="'+(cell-1)+'"/>'}
+    g.innerHTML=h}
+  var q=document.getElementById('qrg');if(q){qr('qrg',21,8);q.setAttribute('transform','translate(116 116)')}
+  qr('qrg2',21,14);
+  // nav
+  var hd=document.getElementById('top'),nav=document.getElementById('nav'),bg=document.getElementById('burger');
+  function sc(){hd.classList.toggle('solid',scrollY>40)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  bg.onclick=function(){var o=nav.classList.toggle('open');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+  nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){nav.classList.remove('open');bg.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+  // active link
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var map={home:'#home',about:'#about',businesses:'#businesses',cones:'#businesses',telecom:'#businesses',fintech:'#businesses',digital:'#businesses',partners:'#partners',contact:'#contact'};
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var h=map[e.target.id];links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')===h)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv,.img-rv').forEach(function(el){
+    if(reduce){el.classList.add('in')}else io.observe(el)});
+  // parallax
+  if(!reduce){var ps=[].slice.call(document.querySelectorAll('[data-par]')),t=false;
+    function par(){t=false;var vh=innerHeight;ps.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+      var k=parseFloat(el.dataset.par),d=(r.top+r.height/2-vh/2);
+      el.style.transform=el.classList.contains('hero-art')?'translateY(calc(-55% + '+(scrollY*k)+'px))':'translateY('+(d*k*-1)+'px)'})}
+    addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(par)}},{passive:true});par()}
+
+  // immersive: progress, spotlight, hero depth, band parallax, tilt, dots
+  var prog=document.getElementById('prog'),heroBg=document.querySelector('.hero-bg'),heroW=document.querySelector('.hero .wrap'),bandImg=document.querySelector('[data-bandimg]'),band=document.querySelector('.band');
+  var dots=[].slice.call(document.querySelectorAll('#dots a'));
+  var ds=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)dots.forEach(function(d){d.classList.toggle('on',d.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(x){ds.observe(x)});
+  if(!reduce){
+    var tk=false;
+    function imm(){tk=false;var y=scrollY,h=innerHeight,max=document.documentElement.scrollHeight-h;
+      prog.style.transform='scaleX('+(max>0?y/max:0)+')';
+      if(y<h*1.2){heroBg.style.transform='translate3d(0,'+(y*.28)+'px,0) scale('+(1+y/h*.08)+')';heroW.style.transform='translate3d(0,'+(y*-.12)+'px,0)';heroW.style.opacity=Math.max(0,1-y/(h*.75))}
+      if(band){var r=band.getBoundingClientRect();if(r.bottom>0&&r.top<h)bandImg.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-.12)+'px,0) scale(1.05)'}}
+    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(imm)}},{passive:true});imm();
+    if(matchMedia('(hover:hover)').matches){
+      var gl=document.querySelector('.glow');
+      addEventListener('pointermove',function(e){gl.style.setProperty('--mx',e.clientX+'px');gl.style.setProperty('--my',e.clientY+'px')},{passive:true});
+      document.querySelectorAll('.pf .vis').forEach(function(v){var a=v.parentNode;
+        a.addEventListener('pointermove',function(e){var b=v.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;v.style.transform='perspective(900px) rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg)'});
+        a.addEventListener('pointerleave',function(){v.style.transform=''})})}
+  }
+  // scan line
+  var sl=document.querySelector('.scan');if(sl&&!reduce)sl.animate([{transform:'translateY(-85px)'},{transform:'translateY(85px)'}],{duration:3200,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+})();
+</script>
 </body>
 </html>
