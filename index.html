@@ -302,6 +302,32 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
 .mono img{width:100%;height:100%;display:block;transition:transform .5s var(--ease)}
 .pf a:hover .mono img{transform:scale(1.08) rotate(-3deg)}
 .people .mail{display:inline-block;margin-top:.9rem;font-size:.88rem;color:var(--gold-hi);text-decoration:none;border-bottom:1px solid var(--rule);word-break:break-all}.people .mail:hover{border-color:var(--gold)}
+/* v9 leadership */
+.leadership{background:radial-gradient(60% 50% at 85% 0,rgba(201,163,78,.10),transparent 70%),var(--bg2)}
+.lgroup{display:flex;align-items:center;gap:1.2rem;margin:0 0 1.6rem}
+.lgroup span{font:700 .8rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lgroup i{flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+.exec{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.4rem;margin-bottom:4rem}
+.biz-lead{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.exec article,.biz-lead article{position:relative;padding:2rem 1.8rem 1.8rem;border:1px solid var(--rule-soft);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 55%),#0a0907;transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
+.exec article:hover,.biz-lead article:hover{transform:translateY(-6px);border-color:var(--acc,var(--gold));box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+.biz-lead article{border-top:3px solid var(--acc)}
+.exec article{border-top:3px solid var(--gold)}
+.exec .ceo{display:flex;align-items:center;gap:2rem;background:linear-gradient(135deg,rgba(201,163,78,.16),rgba(201,163,78,0) 60%),#0a0907;border-color:var(--rule)}
+.ring{width:96px;height:96px;border-radius:50%;padding:3px;margin-bottom:1.3rem;background:conic-gradient(from 210deg,var(--acc,var(--gold)),rgba(255,255,255,.12),var(--acc,var(--gold)))}
+.ring.sm{width:76px;height:76px}
+.ceo .ring{width:132px;height:132px;margin:0;flex:none}
+.ring .avatar{width:100%;height:100%;margin:0;border:0;background:radial-gradient(circle at 30% 25%,#1d1a12,#080706)}
+.avatar.xl{font-size:2.2rem}
+.leadership small{display:block;font:500 .72rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--acc,var(--gold));margin-bottom:.5rem}
+.leadership h4{font-size:1.45rem;margin-bottom:.25rem}
+.ceo h4{font-size:2rem}
+.leadership .role{color:var(--muted);font-size:.92rem;line-height:1.5}
+.leadership .mail{display:inline-block;margin-top:1.1rem;padding:.45rem .8rem;border:1px solid var(--rule);font-size:.82rem;color:var(--text);text-decoration:none;transition:background .3s,border-color .3s,color .3s;word-break:break-all}
+.leadership .mail:hover{background:var(--acc,var(--gold));border-color:var(--acc,var(--gold));color:#000}
+.blogo{position:absolute;top:1.4rem;right:1.4rem;width:2.4rem;height:2.4rem;opacity:.95}
+@media (max-width:1100px){.exec{grid-template-columns:1fr 1fr}.exec .ceo{grid-column:1/-1}.biz-lead{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.exec,.biz-lead{grid-template-columns:1fr}.exec .ceo{flex-direction:column;align-items:flex-start}}
 /* motion */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -456,11 +482,10 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
       <div class="rv" style="--d:.06s"><b><span data-n="200" data-plus="1">200+</span></b><small>Team members</small><em>Across the group</em></div>
       <div class="rv" style="--d:.12s"><b><span data-n="4">4</span></b><small>Business sectors</small><em>Under one holding company</em></div>
       <div class="rv" style="--d:.18s"><b><span data-n="4">4</span></b><small>Mobile operators</small><em>U9, ATOM, MPT, Mytel</em></div>
-      <div class="rv" style="--d:.24s"><b><span data-n="3">3</span></b><small>KBZPay branches</small><em>Operated by Shining KT, privately owned</em></div>
-      <div class="rv" style="--d:.3s"><b><span data-n="2">2</span></b><small>Warehouses in Yangon</small><em>Plus 1 downtown storefront</em></div>
+      <div class="rv" style="--d:.24s"><b><span data-n="10" data-plus="1">10+</span></b><small>KBZPay branches</small><em>Operated by Shining KT</em></div>
+      <div class="rv" style="--d:.3s"><b><span data-n="2">2</span></b><small>Warehouses in Yangon</small><em>Plus 1 Downtown Storefront</em></div>
     </div>
-    <p class="cov rv"><b>Coverage:</b> Royal M3 distributes across the whole of Yangon City.</p>
-  </div>
+      </div>
 </section>
 
 <!-- HISTORY -->
@@ -472,8 +497,8 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
     </div>
     <ol class="timeline">
       <li class="rv"><time>1966</time><div><h3>KT Cones</h3><p>KT begins as a single business making ice-cream cones, and becomes a pioneer of cones in Myanmar.</p></div></li>
-      <li class="rv" style="--d:.08s"><time>2019</time><div><h3>Shining KT Co.,Ltd</h3><p>The group’s financial technology business begins.</p></div></li>
-      <li class="rv" style="--d:.16s"><time>2021</time><div><h3>Royal M3 Co.,Ltd</h3><p>The group’s telecommunications business begins.</p></div></li>
+      <li class="rv" style="--d:.08s"><time>2019</time><div><h3>Royal M3 and mobile top-up</h3><p>Royal M3 Co.,Ltd partners with all mobile operators and starts selling mobile top-up.</p></div></li>
+      <li class="rv" style="--d:.16s"><time>2021</time><div><h3>Stepping into financial technology</h3><p>The group enters fintech through Shining KT Co.,Ltd and starts collaborating with banks.</p></div></li>
       <li class="rv" style="--d:.24s"><time>2026</time><div><h3>KT Holdings MM</h3><p>The holding company is created to lead the group. Player Pocket, the group’s digital commerce app, is planned to launch in mid-December 2026.</p></div></li>
     </ol>
     <div class="values">
@@ -590,9 +615,9 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
       <h2>Shining KT Co.,Ltd</h2>
       <p class="lead">The group’s fintech business and a major e-wallet partner.</p>
       <ul class="facts">
-        <li><b>Branches</b><span>3 privately owned KBZPay branches, separate from KBZ Bank branches.</span></li>
+        <li><b>Branches</b><span>10+ KBZPay branches, separate from KBZ Bank branches.</span></li>
         <li><b>Merchants</b><span>Recruits QR payment merchants.</span></li>
-        <li><b>Cash-in / out</b><span>Manages cash-in / cash-out stores.</span></li>
+        <li><b>Cash flow</b><span>Manages cash flow for partner stores.</span></li>
         <li><b>Infrastructure</b><span>Helps develop MMQR infrastructure.</span></li>
       </ul>
       <div class="mmqr">
@@ -643,18 +668,54 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
       <div class="rv"><div class="eyebrow">Leadership</div><h2>Who leads the group.</h2></div>
       <p class="rv" style="--d:.15s">KT Holdings MM is led by its executive team, with a general manager or CEO running each business.</p>
     </div>
-    <h3 class="lh rv">Group leadership</h3>
-    <div class="people">
-      <article class="rv"><div class="avatar">ML</div><h4>Min Lwin</h4><p class="role">Chief Executive Officer, KT Holdings MM</p><a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a></article>
-      <article class="rv" style="--d:.08s"><div class="avatar">A</div><h4>Andrew</h4><p class="role">Chief Technology Officer, KT Holdings MM</p><a class="mail" href="mailto:andrew@ktholdingsmm.com">andrew@ktholdingsmm.com</a></article>
-      <article class="rv" style="--d:.16s"><div class="avatar">M</div><h4>Matt</h4><p class="role">Chief Information Officer, KT Holdings MM</p><a class="mail" href="mailto:matt@ktholdingsmm.com">matt@ktholdingsmm.com</a></article>
+    <div class="lgroup rv"><span>Group leadership</span><i></i></div>
+    <div class="exec">
+      <article class="ceo rv">
+        <div class="ring"><div class="avatar xl">ML</div></div>
+        <div>
+          <small>Chief Executive Officer</small>
+          <h4>Min Lwin</h4>
+          <p class="role">KT Holdings MM</p>
+          <a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a>
+        </div>
+      </article>
+      <article class="rv" style="--d:.08s">
+        <div class="ring sm"><div class="avatar">A</div></div>
+        <small>Chief Technology Officer</small><h4>Andrew</h4><p class="role">KT Holdings MM</p>
+        <a class="mail" href="mailto:andrew@ktholdingsmm.com">andrew@ktholdingsmm.com</a>
+      </article>
+      <article class="rv" style="--d:.16s">
+        <div class="ring sm"><div class="avatar">M</div></div>
+        <small>Chief Information Officer</small><h4>Matt</h4><p class="role">KT Holdings MM</p>
+        <a class="mail" href="mailto:matt@ktholdingsmm.com">matt@ktholdingsmm.com</a>
+      </article>
     </div>
-    <h3 class="lh rv">Business leadership</h3>
-    <div class="people two">
-      <article class="rv" style="--acc:#d9a45b"><div class="avatar">C</div><h4>Catherine</h4><p class="role">General Manager</p><p class="also">KT Ice-cream Cones and Accessories</p><a class="mail" href="mailto:catherine@ktholdingsmm.com">catherine@ktholdingsmm.com</a></article>
-      <article class="rv" style="--acc:#8fa8c4;--d:.08s"><div class="avatar">MMM</div><h4>MMM</h4><p class="role">Chief Executive Officer</p><p class="also">Royal M3 Co.,Ltd</p><a class="mail" href="mailto:mmmyat@ktholdingsmm.com">mmmyat@ktholdingsmm.com</a></article>
-      <article class="rv" style="--acc:#5fb3a1;--d:.16s"><div class="avatar">ML</div><h4>Min Lwin</h4><p class="role">General Manager</p><p class="also">Shining KT Co.,Ltd</p><a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a></article>
-      <article class="rv" style="--acc:#a58fd6;--d:.24s"><div class="avatar">ML</div><h4>Min Lwin</h4><p class="role">General Manager</p><p class="also">Player Pocket</p><a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a></article>
+    <div class="lgroup rv"><span>Business leadership</span><i></i></div>
+    <div class="biz-lead">
+      <article class="rv" style="--acc:#d9a45b">
+        <img class="blogo" src="assets/logos/kt-cones.svg" alt="">
+        <div class="ring sm"><div class="avatar">C</div></div>
+        <small>General Manager</small><h4>Catherine</h4><p class="role">KT Ice-cream Cones and Accessories</p>
+        <a class="mail" href="mailto:catherine@ktholdingsmm.com">catherine@ktholdingsmm.com</a>
+      </article>
+      <article class="rv" style="--acc:#8fa8c4;--d:.08s">
+        <img class="blogo" src="assets/logos/royal-m3.svg" alt="">
+        <div class="ring sm"><div class="avatar">MMM</div></div>
+        <small>Chief Executive Officer</small><h4>MMM</h4><p class="role">Royal M3 Co.,Ltd</p>
+        <a class="mail" href="mailto:mmmyat@ktholdingsmm.com">mmmyat@ktholdingsmm.com</a>
+      </article>
+      <article class="rv" style="--acc:#5fb3a1;--d:.16s">
+        <img class="blogo" src="assets/logos/shining-kt.svg" alt="">
+        <div class="ring sm"><div class="avatar">ML</div></div>
+        <small>General Manager</small><h4>Min Lwin</h4><p class="role">Shining KT Co.,Ltd</p>
+        <a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a>
+      </article>
+      <article class="rv" style="--acc:#a58fd6;--d:.24s">
+        <img class="blogo" src="assets/logos/player-pocket.svg" alt="">
+        <div class="ring sm"><div class="avatar">ML</div></div>
+        <small>General Manager</small><h4>Min Lwin</h4><p class="role">Player Pocket</p>
+        <a class="mail" href="mailto:minlwin@ktholdingsmm.com">minlwin@ktholdingsmm.com</a>
+      </article>
     </div>
   </div>
 </section>
