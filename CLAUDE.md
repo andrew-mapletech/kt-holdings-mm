@@ -22,14 +22,15 @@ Domain plan: ktholdingsmm.com (main, matches the group name). Contact email on t
 - Also sells disposable cups, plates, lids, food coloring, milkshake powders and boba. The owner does not want detailed product lists on the site; keep it to a "number 1 in Myanmar" message, in the style of the KCL website.
 - One main storefront in downtown Yangon and two warehouses across Yangon.
 
-**Telecom: "Royal M3 Co.,Ltd"** (use exactly this name)
+**Telecom: "M3 Electronics"** (use exactly this name, with no legal suffix)
+- Distributor for Skynet and Canal+ (streaming TV platforms with live channels).
 - Partnered with all four mobile operators: U9 (formerly Ooredoo), ATOM (formerly Telenor), MPT and Mytel.
 - Major distributor for the Yangon Region. Most people in Myanmar use prepaid SIMs and top up by any amount.
 - Runs the operation of partner stores: loads e-bill balance into each partner store's account so the store can top up customers.
 - In charge of mobile e-reload inside the KBZPay app.
 - Also does B2B plans and door-to-door (D2D) marketing.
 - Used to supply and deliver scratch-off reload cards; these are no longer widely used (not shown on the site).
-- Do not claim the pre-COVID "biggest Ooredoo distributor" record: that was before the business was registered as Royal M3. No track record section.
+- Do not claim the pre-COVID "biggest Ooredoo distributor" record: that was before the business was registered as M3 Electronics. No track record section.
 
 **Fintech: "Shining KT Co.,Ltd"** (use exactly this name; not "Shining KT Company")
 - Super distributor and major partner of the e-wallets in Myanmar.
