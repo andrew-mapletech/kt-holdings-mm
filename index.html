@@ -380,6 +380,8 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
 .tvrow span{font:700 .78rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--acc,var(--gold))}
 .tvrow div{display:flex;gap:1rem;flex-wrap:wrap}
 .tvrow img,.oplogos.tv img{height:64px;width:150px;object-fit:contain;background:#000;border:1px solid var(--rule);padding:.5rem .8rem}
+#cones .art{aspect-ratio:606/806}
+#fintech .art{aspect-ratio:1358/1159}
 /* motion */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -587,7 +589,10 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
         <span class="more">Explore Business</span>
       </a>
       <a href="#fintech" style="--acc:#5fb3a1" class="p3 rv">
-        <div class="vis img-rv"><img src="assets/mmqr.jpg" alt="MMQR payment terminal and QR stand" loading="lazy" style="object-position:50% 22%">
+        <div class="vis img-rv"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gold QR code graphic"><rect width="400" height="400" fill="#0e0c08"/>
+            <g id="qrg" fill="#c9a34e"></g>
+            <g fill="none" stroke="#dcbb68" stroke-width="2"><path d="M70 120V70h50M330 120V70h-50M70 280v50h50M330 280v50h-50"/></g>
+            <rect x="60" y="199" width="280" height="2" fill="#dcbb68" opacity=".8" class="scan"/></svg>
         </div>
         <div class="num" style="margin-top:1.5rem">03</div><div class="mono sm"><img src="assets/logos/shining-kt.svg" alt="Shining KT logo"></div><div class="t">Financial Technology</div>
         <h3>Shining KT Co.,Ltd</h3>
@@ -610,7 +615,7 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
 <section style="--acc:#d9a45b" class="biz b1" id="cones">
   <div class="wrap"><div class="split">
     <div class="art img-rv" data-par="0.04">
-      <img src="assets/icecream.jpg" alt="Small Wafer Cones" loading="lazy" style="object-position:5% 50%">
+      <img src="assets/cones-truck.jpg" alt="Delivery truck fully loaded with cartons of ice cream cones" loading="lazy">
     </div>
     <div>
       <span class="tag">01</span>
@@ -657,11 +662,7 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
 <section style="--acc:#5fb3a1" class="biz b3" id="fintech">
   <div class="wrap"><div class="split">
     <div class="art img-rv" data-par="0.04">
-      <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice"><rect width="500" height="500" fill="#0c0a06"/>
-        <g fill="none" stroke="#c9a34e" stroke-opacity=".15"><path d="M0 100h500M0 200h500M0 300h500M0 400h500M100 0v500M200 0v500M300 0v500M400 0v500"/></g>
-        <g id="qrg2" fill="#c9a34e" transform="translate(150 120) scale(.7)"></g>
-        <g fill="none" stroke="#dcbb68" stroke-width="2"><path d="M120 150v-30h30M380 150v-30h-30M120 340v30h30M380 340v30h-30"/></g>
-        <g fill="#aaa69b" font-family="Red Hat Display,sans-serif" font-size="11" letter-spacing="4" text-anchor="middle"><text x="250" y="425">SCAN · CONNECT · PAY</text></g></svg>
+      <img src="assets/kbz-branch.jpg" alt="KBZ branded building frontage" loading="lazy">
     </div>
     <div>
       <span class="tag">03</span>
@@ -669,8 +670,7 @@ footer p{color:var(--muted);font-size:.95rem;max-width:26rem}
       <h2>Shining KT Co.,Ltd</h2>
       <p class="lead">The group’s fintech business, partnered with both Wave Pay and KBZPay.</p>
       <ul class="facts">
-        <li><b>KBZPay</b><span>Owns and runs 10+ KBZPay branches, separate from KBZ Bank branches.</span></li>
-        <li><b>Wave Pay</b><span>Owns and runs multiple Wave Care Centers.</span></li>
+        <li><b>Branches</b><span>Owns and runs 10+ KBZPay branches and Wave Pay centers.</span></li>
         <li><b>Merchants</b><span>Recruits QR payment merchants.</span></li>
         <li><b>Cash flow</b><span>Manages cash flow for partner stores.</span></li>
         <li><b>Infrastructure</b><span>Helps develop MMQR infrastructure.</span></li>
